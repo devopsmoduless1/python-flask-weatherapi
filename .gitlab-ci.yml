@@ -1,0 +1,35 @@
+# When you are using Gitlab cicd use this file to boot-strap deployment. 
+# Add KUBECONFIG_BASE64 variable and uncomment line 27 for deployment in your kubernetes cluster
+default:
+
+# Below tag is my gitlab runner configured
+ tags:
+   - mac-runner
+stages:
+  - build
+  - deploy
+
+# Build and push image to gitlab registry
+build-ci:
+ stage: build
+ image:
+    name: gcr.io/kaniko-project/executor:v1.23.2-debug
+    entrypoint: [""]
+ script:
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
+      --destination "${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}"
+
+# Deploy to kubernetes environment
+deploy-dev:
+  stage: deploy
+  image: alpine/k8s:1.33.7
+  script:
+    # - mkdir -p ~/.kube
+    # - echo "$KUBECONFIG_BASE64" | base64 -d > ~/.kube/config
+    - kubectl version --client
+    - helm version
+    - kubectl get pods
+    - echo "Installing helm chart"
+    - helm upgrade --install weatherapp ./helm --namespace test --set imageCredentials.password="${REGISTRY_TOKEN}" --set namespace="test" --set weatherapi="${API_KEY}" --set image.repository="${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}" 
