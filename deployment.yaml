@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-weather
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flask-weather
+  template:
+    metadata:
+      labels:
+        app: flask-weather
+    spec:
+      imagePullSecrets:
+       - name: dockerhub-creds
+      containers:
+      - name: flask-weather
+        image: devsecops90/devsecops:v2
+        ports:
+        - containerPort: 5000
+        env:
+        - name: API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: weather-api-secret
+              key: API_KEY
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 5000
+          initialDelaySeconds: 15
+          periodSeconds: 20

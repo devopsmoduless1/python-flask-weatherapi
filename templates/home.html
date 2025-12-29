@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Weather Report</h1>
+
+{% if weather %}
+    <p><strong>City:</strong> {{ weather.city }}</p>
+    <p><strong>Condition:</strong> {{ weather.overallweather }}</p>
+    <p><strong>Average Temperature:</strong> {{ weather.avgtemp }} °C</p>
+    <p><strong>Min Temp:</strong> {{ weather.mintemp }} °C</p>
+    <p><strong>Max Temp:</strong> {{ weather.maxtemp }} °C</p>
+    <p><strong>Humidity:</strong> {{ weather.humidity }}%</p>
+{% else %}
+    <p>Could not fetch weather data.</p>
+{% endif %}
+
+{% endblock %}

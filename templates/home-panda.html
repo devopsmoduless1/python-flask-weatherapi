@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Weather Report</h1>
+
+{% if table %}
+   {{ table | safe}}
+
+{% else %}
+    <p>Could not fetch weather data.</p>
+{% endif %}
+
+{% endblock %}
