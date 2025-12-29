@@ -4,7 +4,6 @@ import json
 import logging
 
 API_KEY=os.getenv('API_KEY')
-#API_KEY = "2d3d4d703c9c0492252efb75f02b5704"
 BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
 
 logging.basicConfig(level=logging.INFO, 
